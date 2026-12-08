@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>re:Invent 2026: Policy examples</title>
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --card:#f6f8fa; --border:#d1d9e0; --accent:#0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --card:#161b22; --border:#30363d; --accent:#4493f8; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+       color:var(--fg); background:var(--bg); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+h1 { font-size: 2em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h2 { margin-top: 2.2em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+a { color: var(--accent); }
+.headerlink { opacity: 0; margin-left: .4em; text-decoration: none; color: var(--muted); }
+h2:hover .headerlink, h3:hover .headerlink { opacity: 1; }
+table { border-collapse: collapse; width: 100%; font-size: .92em; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+pre { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px;
+      overflow-x: auto; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+       background: var(--card); padding: .15em .35em; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1em 0; padding: .5em 1em; color: var(--muted); border-left: 4px solid var(--border); }
+blockquote.callout { border-left-color: #d29922; background: var(--card); color: var(--fg); border-radius: 0 6px 6px 0; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
+.toc { display:none; }
+.topbar { font-size: .9em; color: var(--muted); margin-bottom: 8px; }
+.footer { margin-top: 3em; color: var(--muted); font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+<div class="topbar">Notes and code from re:Invent 2026 &middot; <a href="https://github.com/jackieore/reinvent-2026/blob/main/">Source on GitHub</a></div>
+<h1 id="policy-examples-from-reinvent-2026">Policy examples from re:Invent 2026<a class="headerlink" href="#policy-examples-from-reinvent-2026" title="Permanent link">&para;</a></h1>
+<p>IAM, SCP, trust and key policy examples gathered from the sessions in this folder.</p>
+<blockquote class="callout">
+<p><strong>Read this first.</strong> There are two kinds of example here:
+- 📸 <strong>From the slides:</strong> transcribed from my photos of the slides. They are the presenters' examples, and typos from my transcription are possible.
+- 🛠️ <strong>Reconstructed:</strong> the speakers <em>described</em> the pattern but I didn't photograph a policy, so I wrote these myself to illustrate it.</p>
+<p>Account <code>111122223333</code>, bucket names, model IDs and role names are placeholders. <strong>Test everything</strong> with IAM Access Analyzer policy validation and <code>simulate-principal-policy</code>, plus a negative test, before using it anywhere real.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Example</th>
+<th>Type</th>
+<th>Source</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-trust-policy-for-tenant-roles-with-session-tags">Trust policy for tenant roles with session tags</a></td>
+<td>Role trust policy</td>
+<td>SEC430</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-one-abac-policy-for-every-tenant-s3-prefix">One ABAC policy for every tenant (S3 prefix)</a></td>
+<td>Identity policy</td>
+<td>SEC430</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-agentcore-memory-writeevents">AgentCore Memory: WriteEvents</a></td>
+<td>Identity policy</td>
+<td>SEC429</td>
+<td>📸</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-agentcore-memory-longterm">AgentCore Memory: LongTerm</a></td>
+<td>Identity policy</td>
+<td>SEC429</td>
+<td>📸</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-agentcore-memory-short-term-reads">AgentCore Memory: short-term reads</a></td>
+<td>Identity policy</td>
+<td>SEC429</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-kms-key-limited-to-one-s3-bucket">KMS key limited to one S3 bucket</a></td>
+<td>Key policy statement</td>
+<td>SEC235</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-kms-abac-with-a-tenant-id-in-the-encryption-context">KMS ABAC with a tenant ID in the encryption context</a></td>
+<td>Identity policy</td>
+<td>SEC235</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#8-scp-block-new-rsa-kms-keys">SCP: block new RSA KMS keys</a></td>
+<td>SCP</td>
+<td>SEC235 / SEC204</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#9-scp-only-approved-ram-permissions-for-key-sharing">SCP: only approved RAM permissions for key sharing</a></td>
+<td>SCP</td>
+<td>SEC235</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#10-workload-federation-instead-of-static-keys">Workload federation instead of static keys</a></td>
+<td>Role trust policy</td>
+<td>SEC3307</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#11-limit-model-invocation-by-identity-model-and-region">Limit model invocation by identity, model and Region</a></td>
+<td>Identity policy</td>
+<td>SEC3307</td>
+<td>🛠️</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-trust-policy-for-tenant-roles-with-session-tags">1. Trust policy for tenant roles with session tags<a class="headerlink" href="#1-trust-policy-for-tenant-roles-with-session-tags" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec430-multi-tenant-isolation-iam/README.md">SEC430</a></p>
+<p>Only the token vending machine (TVM) role may assume the shared tenant role, and it <strong>must</strong> pass a <code>TenantId</code> session tag. <code>sts:TagSession</code> is required for session tags, and <code>sts:SetSourceIdentity</code> lets the TVM stamp <code>tenantId-requestId</code> for CloudTrail.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;AllowTvmWithTenantTag&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Principal&quot;: { &quot;AWS&quot;: &quot;arn:aws:iam::111122223333:role/token-vending-machine&quot; },
+      &quot;Action&quot;: [&quot;sts:AssumeRole&quot;, &quot;sts:TagSession&quot;, &quot;sts:SetSourceIdentity&quot;],
+      &quot;Condition&quot;: {
+        &quot;StringLike&quot;: { &quot;aws:RequestTag/TenantId&quot;: &quot;?*&quot; },
+        &quot;ForAllValues:StringEquals&quot;: { &quot;aws:TagKeys&quot;: [&quot;TenantId&quot;] }
+      }
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>"?*"</code> requires a non-empty value. <code>ForAllValues</code> on <code>aws:TagKeys</code> stops the caller from adding other tags.</li>
+<li>Per the talk: only the TVM should hold this permission. If application code can assume the role, a bug can assume <em>any</em> tenant.</li>
+</ul>
+<h2 id="2-one-abac-policy-for-every-tenant-s3-prefix">2. One ABAC policy for every tenant (S3 prefix)<a class="headerlink" href="#2-one-abac-policy-for-every-tenant-s3-prefix" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec430-multi-tenant-isolation-iam/README.md">SEC430</a>. This matches the slide's <code>getObject("tenants/A/…")</code>.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;TenantObjects&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: [&quot;s3:GetObject&quot;, &quot;s3:PutObject&quot;, &quot;s3:DeleteObject&quot;],
+      &quot;Resource&quot;: &quot;arn:aws:s3:::example-saas-data/tenants/${aws:PrincipalTag/TenantId}/*&quot;
+    },
+    {
+      &quot;Sid&quot;: &quot;TenantListing&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: &quot;s3:ListBucket&quot;,
+      &quot;Resource&quot;: &quot;arn:aws:s3:::example-saas-data&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringLike&quot;: { &quot;s3:prefix&quot;: &quot;tenants/${aws:PrincipalTag/TenantId}/*&quot; }
+      }
+    }
+  ]
+}
+</code></pre>
+<p>The same idea works for other services: DynamoDB <code>dynamodb:LeadingKeys</code>, Secrets Manager names like <code>tenants/${aws:PrincipalTag/TenantId}/*</code>, and resource tags via <code>aws:ResourceTag/TenantId</code>.</p>
+<h2 id="3-agentcore-memory-writeevents">3. AgentCore Memory: WriteEvents<a class="headerlink" href="#3-agentcore-memory-writeevents" title="Permanent link">&para;</a></h2>
+<p>📸 <strong>From the slides</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec429-agentcore-memory-tenant-isolation/README.md">SEC429</a></p>
+<pre><code class="language-json">{
+  &quot;Sid&quot;: &quot;WriteEvents&quot;,
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Action&quot;: &quot;bedrock-agentcore:CreateEvent&quot;,
+  &quot;Resource&quot;: &quot;arn:aws:bedrock-agentcore:*:111122223333:memory/PetStore*&quot;,
+  &quot;Condition&quot;: {
+    &quot;StringEquals&quot;: {
+      &quot;bedrock-agentcore:actorId&quot;: &quot;${aws:PrincipalTag/tenantId}:${aws:PrincipalTag/userId}&quot;,
+      &quot;bedrock-agentcore:namespaceVariable/agentid&quot;: &quot;${aws:PrincipalTag/agentId}&quot;
+    },
+    &quot;StringLike&quot;: {
+      &quot;bedrock-agentcore:sessionId&quot;: &quot;${aws:PrincipalTag/agentId}-*&quot;
+    }
+  }
+}
+</code></pre>
+<h2 id="4-agentcore-memory-longterm">4. AgentCore Memory: LongTerm<a class="headerlink" href="#4-agentcore-memory-longterm" title="Permanent link">&para;</a></h2>
+<p>📸 <strong>From the slides</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec429-agentcore-memory-tenant-isolation/README.md">SEC429</a></p>
+<pre><code class="language-json">{
+  &quot;Sid&quot;: &quot;LongTerm&quot;,
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Action&quot;: [
+    &quot;bedrock-agentcore:RetrieveMemoryRecords&quot;,
+    &quot;bedrock-agentcore:ListMemoryRecords&quot;
+  ],
+  &quot;Resource&quot;: &quot;arn:aws:bedrock-agentcore:*:111122223333:memory/PetStore*&quot;,
+  &quot;Condition&quot;: {
+    &quot;StringLike&quot;: {
+      &quot;bedrock-agentcore:namespacePath&quot;: [
+        &quot;/actor/${aws:PrincipalTag/tenantId}:${aws:PrincipalTag/userId}/shared/*&quot;,
+        &quot;/actor/${aws:PrincipalTag/tenantId}:${aws:PrincipalTag/userId}/agent/${aws:PrincipalTag/agentId}/*&quot;
+      ]
+    }
+  }
+}
+</code></pre>
+<h2 id="5-agentcore-memory-short-term-reads">5. AgentCore Memory: short-term reads<a class="headerlink" href="#5-agentcore-memory-short-term-reads" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec429-agentcore-memory-tenant-isolation/README.md">SEC429</a>. The talk said the policy has a third statement but I didn't photograph it. This follows the condition-key table from the slides.</p>
+<pre><code class="language-json">{
+  &quot;Sid&quot;: &quot;ShortTermReads&quot;,
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Action&quot;: [
+    &quot;bedrock-agentcore:ListEvents&quot;,
+    &quot;bedrock-agentcore:GetEvent&quot;,
+    &quot;bedrock-agentcore:DeleteEvent&quot;
+  ],
+  &quot;Resource&quot;: &quot;arn:aws:bedrock-agentcore:*:111122223333:memory/PetStore*&quot;,
+  &quot;Condition&quot;: {
+    &quot;StringEquals&quot;: {
+      &quot;bedrock-agentcore:actorId&quot;: &quot;${aws:PrincipalTag/tenantId}:${aws:PrincipalTag/userId}&quot;
+    },
+    &quot;StringLike&quot;: {
+      &quot;bedrock-agentcore:sessionId&quot;: &quot;${aws:PrincipalTag/agentId}-*&quot;
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><code>ListSessions</code> supports only <code>actorId</code>, so put it in its own statement with only the <code>actorId</code> condition.</li>
+<li><strong>Never grant <code>ListActors</code>.</strong> It has no scoping key and would list every tenant's actors.</li>
+</ul>
+<h2 id="6-kms-key-limited-to-one-s3-bucket">6. KMS key limited to one S3 bucket<a class="headerlink" href="#6-kms-key-limited-to-one-s3-bucket" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a>. This goes in a <strong>key policy</strong> statement.</p>
+<pre><code class="language-json">{
+  &quot;Sid&quot;: &quot;AllowAppRoleOnlyForOneBucketViaS3&quot;,
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Principal&quot;: { &quot;AWS&quot;: &quot;arn:aws:iam::111122223333:role/app-role&quot; },
+  &quot;Action&quot;: [&quot;kms:Decrypt&quot;, &quot;kms:GenerateDataKey&quot;],
+  &quot;Resource&quot;: &quot;*&quot;,
+  &quot;Condition&quot;: {
+    &quot;StringEquals&quot;: {
+      &quot;kms:ViaService&quot;: &quot;s3.us-east-1.amazonaws.com&quot;,
+      &quot;kms:EncryptionContext:aws:s3:arn&quot;: &quot;arn:aws:s3:::example-data-bucket&quot;
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><code>kms:ViaService</code> means the key can only be used through S3, not by calling KMS directly.</li>
+<li>With <strong>S3 Bucket Keys</strong> turned on, the encryption context is the bucket ARN. Without them, it's the object ARN, so use <code>StringLike</code> with <code>arn:aws:s3:::example-data-bucket/*</code>.</li>
+<li>In a key policy, <code>"Resource": "*"</code> means "this key".</li>
+</ul>
+<h2 id="7-kms-abac-with-a-tenant-id-in-the-encryption-context">7. KMS ABAC with a tenant ID in the encryption context<a class="headerlink" href="#7-kms-abac-with-a-tenant-id-in-the-encryption-context" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a>. The talk compared this to two-factor authentication for data: you need the key <strong>and</strong> the matching tenant.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;TenantScopedCrypto&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: [&quot;kms:Encrypt&quot;, &quot;kms:Decrypt&quot;, &quot;kms:GenerateDataKey&quot;],
+      &quot;Resource&quot;: &quot;arn:aws:kms:us-east-1:111122223333:key/*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringEquals&quot;: {
+          &quot;kms:EncryptionContext:tenantId&quot;: &quot;${aws:PrincipalTag/TenantId}&quot;
+        }
+      }
+    }
+  ]
+}
+</code></pre>
+<p>The application must pass <code>tenantId</code> in the encryption context on every call. A request with a different tenant's context, or none at all, is denied.</p>
+<h2 id="8-scp-block-new-rsa-kms-keys">8. SCP: block new RSA KMS keys<a class="headerlink" href="#8-scp-block-new-rsa-kms-keys" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a> / <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec204-post-quantum-readiness/README.md">SEC204</a>. This is a post-quantum guardrail: stop <em>new</em> RSA keys while you migrate to ML-DSA and ML-KEM.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;DenyNewRsaKeys&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: &quot;kms:CreateKey&quot;,
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringLike&quot;: { &quot;kms:KeySpec&quot;: &quot;RSA_*&quot; }
+      }
+    }
+  ]
+}
+</code></pre>
+<p>This doesn't affect existing RSA keys. Use the inventory and classification steps from CARAF (SEC204) to plan migrating those.</p>
+<h2 id="9-scp-only-approved-ram-permissions-for-key-sharing">9. SCP: only approved RAM permissions for key sharing<a class="headerlink" href="#9-scp-only-approved-ram-permissions-for-key-sharing" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a>. ⚠️ <code>ram:PermissionArns</code> is the <strong>new</strong> condition key announced in the talk. I'm going by the slide's description, so check the exact name and operator in the RAM docs before using this.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;OnlyApprovedKmsSharingTemplates&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: [
+        &quot;ram:CreateResourceShare&quot;,
+        &quot;ram:AssociateResourceSharePermission&quot;
+      ],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: {
+        &quot;ForAnyValue:ArnNotLike&quot;: {
+          &quot;ram:PermissionArns&quot;: [
+            &quot;arn:aws:ram::111122223333:permission/ApprovedKmsReadOnlyAudit*&quot;,
+            &quot;arn:aws:ram::111122223333:permission/ApprovedKmsCrossAccountUse*&quot;
+          ]
+        }
+      }
+    }
+  ]
+}
+</code></pre>
+<h2 id="10-workload-federation-instead-of-static-keys">10. Workload federation instead of static keys<a class="headerlink" href="#10-workload-federation-instead-of-static-keys" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec3307-crossing-the-kill-chain/README.md">SEC3307</a>, "Replace static keys in Cloud A with short-lived workload federation". This is a trust policy that lets one specific workload identity from another cloud's OIDC issuer assume an AWS role, so there are no stored access keys to steal.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;TrustOneCloudAWorkload&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Principal&quot;: {
+        &quot;Federated&quot;: &quot;arn:aws:iam::111122223333:oidc-provider/oidc.cloud-a.example.com&quot;
+      },
+      &quot;Action&quot;: &quot;sts:AssumeRoleWithWebIdentity&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringEquals&quot;: {
+          &quot;oidc.cloud-a.example.com:aud&quot;: &quot;sts.amazonaws.com&quot;,
+          &quot;oidc.cloud-a.example.com:sub&quot;: &quot;workload:prod/billing-exporter&quot;
+        }
+      }
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><strong>Always pin both <code>aud</code> and <code>sub</code>.</strong> Trusting the issuer alone lets <em>any</em> workload in Cloud A assume the role.</li>
+<li>The issuer's signing key is now a trust anchor. Protect and monitor it, per SEC3307's "Prepare" slide.</li>
+</ul>
+<h2 id="11-limit-model-invocation-by-identity-model-and-region">11. Limit model invocation by identity, model and Region<a class="headerlink" href="#11-limit-model-invocation-by-identity-model-and-region" title="Permanent link">&para;</a></h2>
+<p>🛠️ <strong>Reconstructed</strong> · <a href="https://github.com/jackieore/reinvent-2026/blob/main/sec3307-crossing-the-kill-chain/README.md">SEC3307</a>, "Limit model invocation by identity, model, and Region". Attach this to the specific role that needs it; that role is the <em>identity</em> part.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;InvokeOnlyApprovedModelInApprovedRegion&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: [&quot;bedrock:InvokeModel&quot;, &quot;bedrock:InvokeModelWithResponseStream&quot;],
+      &quot;Resource&quot;: &quot;arn:aws:bedrock:us-east-1::foundation-model/EXAMPLE-APPROVED-MODEL-ID&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringEquals&quot;: { &quot;aws:RequestedRegion&quot;: &quot;us-east-1&quot; }
+      }
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li>If you call models through <strong>inference profiles</strong> (cross-Region inference), you also need to allow the inference-profile ARN and each destination Region's model ARN.</li>
+<li>Pair this with an SCP that denies <code>bedrock:Invoke*</code> outside approved Regions, so no other role can get around it.</li>
+</ul>
+<hr />
+<p><em>Collected from my re:Invent 2026 notes. Reconstructed examples are my own illustrations of patterns the speakers described, not AWS-published policies.</em></p>
+</main>
+</body>
+</html>
