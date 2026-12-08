@@ -2,7 +2,10 @@
 
 **Event:** AWS re:Invent 2026
 **Session:** SEC383-SC3
-**Speakers:** _TODO_ (two presenters)
+**Level:** 300 – Advanced
+**Speakers:** Sr. Specialist SA Security, Amazon Web Services; Principal Product Manager, AWS
+
+**Session description:** Once an organization grows to hundreds of accounts, managing network security policies by hand becomes a liability. AWS Network Security Manager deploys AWS WAF, AWS Shield, and soon to come AWS Network Firewall across a multi-account environment from a single policy definition. This session covers how to build defense in depth with Network Security Manager, and how to keep centralized network security manageable as you add accounts.
 
 > **Status: partial.** No recording for this session. Notes come from seven slide photos and the live captions visible in them.
 
