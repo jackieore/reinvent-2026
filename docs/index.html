@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>re:Invent 2026: Policy examples</title>
+<title>re:Invent 2026: Session notes and policy examples</title>
 <style>
 :root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --card:#f6f8fa; --border:#d1d9e0; --accent:#0969da; }
 @media (prefers-color-scheme: dark) {
@@ -13,9 +12,9 @@
 * { box-sizing: border-box; }
 body { margin:0; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
        color:var(--fg); background:var(--bg); }
-main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
 h1 { font-size: 2em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-h2 { margin-top: 2.2em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+h2 { margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
 a { color: var(--accent); }
 .headerlink { opacity: 0; margin-left: .4em; text-decoration: none; color: var(--muted); }
 h2:hover .headerlink, h3:hover .headerlink { opacity: 1; }
@@ -30,14 +29,19 @@ pre code { background: none; padding: 0; font-size: inherit; }
 blockquote { margin: 1em 0; padding: .5em 1em; color: var(--muted); border-left: 4px solid var(--border); }
 blockquote.callout { border-left-color: #d29922; background: var(--card); color: var(--fg); border-radius: 0 6px 6px 0; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
-.toc { display:none; }
 .topbar { font-size: .9em; color: var(--muted); margin-bottom: 8px; }
-.footer { margin-top: 3em; color: var(--muted); font-size: .9em; }
 </style>
 </head>
 <body>
 <main>
-<div class="topbar">Notes and code from re:Invent 2026 &middot; <a href="https://github.com/jackieore/reinvent-2026/blob/main/">Source on GitHub</a></div>
+<div class="topbar">re:Invent 2026 notes &middot; <a href="https://github.com/jackieore/reinvent-2026">Source on GitHub</a></div>
+<section class="talks">
+<h2>Talks I attended</h2>
+<p>Each row links to my full notes on GitHub. The policy examples from these sessions are <a href="#policy-examples-from-reinvent-2026">below</a>.</p>
+<table><thead><tr><th>Session</th><th>Talk</th><th>Summary</th><th>Notes</th></tr></thead>
+<tbody><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec430-multi-tenant-isolation-iam/README.md">SEC430-R1</a></td><td>Multi-tenant isolation with IAM: ABAC, session tags, and token vending machines</td><td>Exchange a tenant's JWT for tenant-scoped STS credentials with a token vending machine (TVM). Plan for STS limits, and prove isolation with negative tests and session tags.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a></td><td>Demystifying AWS KMS authorization: building key policies that scale</td><td>Encryption context and condition keys turn KMS keys into governance tools. New KMS + RAM sharing and reusable key-policy templates.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec429-agentcore-memory-tenant-isolation/README.md">SEC429-R1</a></td><td>Tenant-isolated agent memory: one IAM policy for AgentCore Memory</td><td>One ABAC policy driven by session tags from a TVM, with memory namespaces designed so the IAM conditions can match.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/security-leadership-panel/README.md">Panel</a></td><td>Security leadership panel: AI and the future of security programs</td><td>Speed alone can't save us: security teams have to learn faster. Focus on attack chains over severity scores, the unsolved problem of verification, and the more technical CISO role.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec204-post-quantum-readiness/README.md">SEC204</a></td><td>Post-quantum readiness at scale with AWS and DXC Technology</td><td>Start by knowing where your cryptography lives: pull inventory from CMDB, scanners, Config, CloudTrail, and CAs, then classify risk and plan the migration.</td><td>Partial, from 3 slide photos</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec3307-crossing-the-kill-chain/README.md">SEC3307</a></td><td>Crossing the Kill Chain: Detection and Response When Attackers Pivot Between Clouds</td><td>Attackers pivot through the seam between clouds. Correlate events across clouds to find the pivot, then contain, rotate secrets, and trace what the identity touched.</td><td>From slide photos and my notes</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec383-network-security-manager/README.md">SEC383-SC3</a></td><td>Network policy across hundreds of accounts with AWS Network Security Manager</td><td>Always-on network policy across many accounts. Order rules so cheap, broad checks block traffic first and paid managed rules run last.</td><td>From 7 slide photos</td></tr></tbody></table>
+</section>
+<hr>
 <h1 id="policy-examples-from-reinvent-2026">Policy examples from re:Invent 2026<a class="headerlink" href="#policy-examples-from-reinvent-2026" title="Permanent link">&para;</a></h1>
 <p>IAM, SCP, trust and key policy examples gathered from the sessions in this folder.</p>
 <blockquote class="callout">
