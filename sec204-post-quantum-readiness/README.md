@@ -6,6 +6,8 @@
 **Speakers:** Head of Data Protection GTM, AWS; DXC Technology (names and titles not yet confirmed)
 **Format:** about 18 min
 
+**Session description:** Post-quantum migrations succeed when organizations can discover cryptographic assets, assign ownership, and continuously manage risk. Organizations are facing a rapid increase in machine identities, service identities, APIs, containers, AI workloads, and other cryptographic assets. At the same time, certificate lifetimes continue to shrink, making manual lifecycle management increasingly unsustainable. AWS and DXC Technology show how enterprise governance connects with crypto agility. See how DXC built a cryptographic asset intelligence and orchestration platform on AWS to discover and correlate assets across AWS and enterprise PKI, automate certificate lifecycles, and assess post-quantum readiness. A live proof of concept demonstrates inventory, prioritization, and continuous reassessment. Leave with an operating model aligned with NIST and CNSA 2.0 timelines.
+
 > **Status: partial.** My audio was too faint to transcribe, so these notes come from two slide photos, the live captions visible in them, and a few phrases I could make out.
 
 ## TL;DR
