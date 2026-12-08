@@ -1,7 +1,4 @@
-.DS_Store
-**/.DS_Store
-.env
-.env.*
-*.JPG
-*.jpeg
+# Camera originals (full size, with metadata); keep out of the repo
+IMG_*.JPG
+IMG_*.jpeg
 *.HEIC
