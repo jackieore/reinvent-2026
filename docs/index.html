@@ -34,6 +34,7 @@ main img { display:block; max-width: 300px; width: auto; height: auto; border-ra
 .hero { display:flex; align-items:center; gap:20px; margin-bottom: 8px; }
 .hero img { width: 120px; height: 120px; object-fit: cover; margin: 0; flex: none; }
 .hero h1 { border: 0; margin: 0; padding: 0; font-size: 2.2em; }
+.intro { border-left: 4px solid #d29922; padding: .2em 1em; margin: 1.2em 0 0; background: var(--card); border-radius: 0 6px 6px 0; }
 .pair { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
 .pair figure { margin:0; flex:1 1 300px; max-width:420px; }
 .pair img { width:100%; height:auto; aspect-ratio: 4 / 3; object-fit: cover; margin:0; }
@@ -50,6 +51,9 @@ main img { display:block; max-width: 300px; width: auto; height: auto; border-ra
 <p>Session notes and policy examples &middot; <a href="https://github.com/jackieore/reinvent-2026">Source on GitHub</a></p>
 </div>
 </header>
+<section class="intro">
+<p><strong>This was the year agents became their own identity.</strong> The conversation moved from AI as a feature to agents as workloads that need their own identities, short-lived credentials, and clear logs. For security teams, the question is what each agent can reach. A <a href="https://www.wiz.io/blog/top-aws-reinvent-announcements-for-security-teams-in-2026">Wiz post on this year's AWS announcements for security teams</a> covers scoped sessions with <code>sts:GetScopedCredentials</code>, identity propagation into CloudTrail, short-lived local credentials, and the risk of agents opening AWS accounts outside your organization.</p>
+</section>
 <section class="talks">
 <h2>Talks I attended</h2>
 <p>Each row links to my full notes on GitHub. The policy examples from these sessions are <a href="#policy-examples-from-reinvent-2026">below</a>.</p>
