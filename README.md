@@ -25,6 +25,17 @@ The recaps cover cloud security, IAM, multi-tenant SaaS isolation, KMS, and secu
 - **Encryption context and key policies are governance tools,** not just crypto settings.
 - **Preventative guardrails at the org level:** SCPs, RCPs, KMS + RAM policy templates, and Service Catalog for secure defaults.
 
+## The year agents became their own identity
+
+This year the conversation moved from "AI as a feature" to **agents as a workload with their own identity**. Agents act on behalf of users, call tools, read memory, and invoke models, often without a human in the loop for each step. Security talks treated them that way:
+
+- **Autonomy needs an identity foundation.** The panel framed identity as "authentication and authorization for every human and non-human identity, behind every signal, every decision and every action."
+- **Agents get their own credentials and sessions.** An agent or model can be compromised like any workload, so investigate and contain it the same way (SEC3307).
+- **Scope what an agent can reach, not just what it's told.** Limit model invocation by identity, model, and Region. Scope memory by tenant, user, and agent, so one agent's session can't read another's (SEC429, SEC430).
+- **Remove static keys.** Replace long-lived credentials with short-lived workload federation, and pin the identity you trust, not just the issuer (SEC3307, policy example 10).
+
+From a cyber background, the shift I'd take away: treat an agent like a new principal with a blast radius. Decide what it may access before it runs, give it the narrowest role and memory scope that works, check the boundary with negative tests and policy simulation, and watch its sessions in CloudTrail the way you'd watch a privileged user. Prompts and system instructions are not an access control.
+
 ## About these notes
 
 - Written from my own audio recordings using automatic transcription, then summarized. Service names, API names, and condition keys were reconstructed from context, so **check the AWS documentation before relying on exact names or limits.**
