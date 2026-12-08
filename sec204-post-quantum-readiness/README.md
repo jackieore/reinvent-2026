@@ -2,7 +2,8 @@
 
 **Event:** AWS re:Invent 2026
 **Session:** SEC204
-**Speakers:** AWS and DXC Technology (names _TODO_)
+**Venue:** Wynn/Encore
+**Speakers:** Head of Data Protection GTM, AWS; DXC Technology (names and titles not yet confirmed)
 **Format:** about 18 min
 
 > **Status: partial.** My audio was too faint to transcribe, so these notes come from two slide photos, the live captions visible in them, and a few phrases I could make out.
