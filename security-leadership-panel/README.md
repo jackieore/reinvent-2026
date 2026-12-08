@@ -112,6 +112,7 @@ Photos are embedded in the sections above:
 
 1. [Autonomy needs a foundation](images/01-autonomy-needs-a-foundation.jpg)
 2. [Security at machine speed: AWS Continuum](images/02-security-at-machine-speed-continuum.jpg)
+3. [The AWS sign and booths on the expo floor](images/03-expo-hall-aws.jpg)
 
 ---
 *From my own recording via automatic transcription. Panelists are identified by first name as heard; confirm names and titles from the session listing.*
