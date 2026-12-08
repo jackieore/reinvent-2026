@@ -34,6 +34,9 @@ main img { display:block; max-width: 300px; width: auto; height: auto; border-ra
 .hero { display:flex; align-items:center; gap:20px; margin-bottom: 8px; }
 .hero img { width: 120px; height: 120px; object-fit: cover; margin: 0; flex: none; }
 .hero h1 { border: 0; margin: 0; padding: 0; font-size: 2.2em; }
+.pair { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+.pair figure { margin:0; flex:1 1 300px; max-width:420px; }
+.pair img { max-width:100%; margin:0; }
 .hero p { margin: .2em 0 0; color: var(--muted); }
 </style>
 </head>
@@ -51,6 +54,14 @@ main img { display:block; max-width: 300px; width: auto; height: auto; border-ra
 <p>Each row links to my full notes on GitHub. The policy examples from these sessions are <a href="#policy-examples-from-reinvent-2026">below</a>.</p>
 <table><thead><tr><th>Session</th><th>Talk</th><th>Summary</th><th>Notes</th></tr></thead>
 <tbody><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec430-multi-tenant-isolation-iam/README.md">SEC430-R1</a></td><td>Multi-tenant isolation with IAM: ABAC, session tags, and token vending machines</td><td>Exchange a tenant's JWT for tenant-scoped STS credentials with a token vending machine (TVM). Plan for STS limits, and prove isolation with negative tests and session tags.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a></td><td>Demystifying AWS KMS authorization: building key policies that scale</td><td>Encryption context and condition keys turn KMS keys into governance tools. New KMS + RAM sharing and reusable key-policy templates.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec429-agentcore-memory-tenant-isolation/README.md">SEC429-R1</a></td><td>Tenant-isolated agent memory: one IAM policy for AgentCore Memory</td><td>One ABAC policy driven by session tags from a TVM, with memory namespaces designed so the IAM conditions can match.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/security-leadership-panel/README.md">Panel</a></td><td>Security leadership panel: AI and the future of security programs</td><td>Speed alone can't save us: security teams have to learn faster. Focus on attack chains over severity scores, the unsolved problem of verification, and the more technical CISO role.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec204-post-quantum-readiness/README.md">SEC204</a></td><td>Post-quantum readiness at scale with AWS and DXC Technology</td><td>Start by knowing where your cryptography lives: pull inventory from CMDB, scanners, Config, CloudTrail, and CAs, then classify risk and plan the migration.</td><td>Partial, from 3 slide photos</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec3307-crossing-the-kill-chain/README.md">SEC3307</a></td><td>Crossing the Kill Chain: Detection and Response When Attackers Pivot Between Clouds</td><td>Attackers pivot through the seam between clouds. Correlate events across clouds to find the pivot, then contain, rotate secrets, and trace what the identity touched.</td><td>From slide photos and my notes</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec383-network-security-manager/README.md">SEC383-SC3</a></td><td>Network policy across hundreds of accounts with AWS Network Security Manager</td><td>Always-on network policy across many accounts. Order rules so cheap, broad checks block traffic first and paid managed rules run last.</td><td>From 7 slide photos</td></tr></tbody></table>
+</section>
+<hr>
+<section class="expo">
+<h2>The expo floor</h2>
+<div class="pair">
+<figure><img src="expo/03-expo-hall-aws.jpg" alt="AWS sign and booths on the expo floor"></figure>
+<figure><img src="expo/04-expo-hall-wide.jpg" alt="Wide view of the expo floor"></figure>
+</div>
 </section>
 <hr>
 <h1 id="policy-examples-from-reinvent-2026">Policy examples from re:Invent 2026<a class="headerlink" href="#policy-examples-from-reinvent-2026" title="Permanent link">&para;</a></h1>
