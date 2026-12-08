@@ -6,6 +6,8 @@
 **Moderator:** AWS
 **Format:** Panel, about 35 min (my recording starts shortly after the opening)
 
+![Me with the AWS banner at re:Invent 2026](images/00-aws-banner-me.jpg)
+
 ## TL;DR
 
 AI is speeding up both attack and defense. "Speed cannot save us": organizations have to **learn** faster, not just build defenses as fast as attackers build attacks. The panel focused on attack chains over severity scores, where human judgment still matters, the unsolved problem of **verification**, a more technical and builder-minded CISO role, and new ways for boards to measure security.
@@ -113,6 +115,7 @@ Photos are embedded in the sections above:
 1. [Autonomy needs a foundation](images/01-autonomy-needs-a-foundation.jpg)
 2. [Security at machine speed: AWS Continuum](images/02-security-at-machine-speed-continuum.jpg)
 3. [The AWS sign and booths on the expo floor](images/03-expo-hall-aws.jpg)
+4. [Expo floor, wide view](images/04-expo-hall-wide.jpg)
 
 ---
 *From my own recording via automatic transcription. Panelists are identified by first name as heard; confirm names and titles from the session listing.*

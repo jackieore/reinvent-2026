@@ -42,6 +42,174 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 <tbody><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec430-multi-tenant-isolation-iam/README.md">SEC430-R1</a></td><td>Multi-tenant isolation with IAM: ABAC, session tags, and token vending machines</td><td>Exchange a tenant's JWT for tenant-scoped STS credentials with a token vending machine (TVM). Plan for STS limits, and prove isolation with negative tests and session tags.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec235-kms-key-policies/README.md">SEC235</a></td><td>Demystifying AWS KMS authorization: building key policies that scale</td><td>Encryption context and condition keys turn KMS keys into governance tools. New KMS + RAM sharing and reusable key-policy templates.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec429-agentcore-memory-tenant-isolation/README.md">SEC429-R1</a></td><td>Tenant-isolated agent memory: one IAM policy for AgentCore Memory</td><td>One ABAC policy driven by session tags from a TVM, with memory namespaces designed so the IAM conditions can match.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/security-leadership-panel/README.md">Panel</a></td><td>Security leadership panel: AI and the future of security programs</td><td>Speed alone can't save us: security teams have to learn faster. Focus on attack chains over severity scores, the unsolved problem of verification, and the more technical CISO role.</td><td>Full recap</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec204-post-quantum-readiness/README.md">SEC204</a></td><td>Post-quantum readiness at scale with AWS and DXC Technology</td><td>Start by knowing where your cryptography lives: pull inventory from CMDB, scanners, Config, CloudTrail, and CAs, then classify risk and plan the migration.</td><td>Partial, from 3 slide photos</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec3307-crossing-the-kill-chain/README.md">SEC3307</a></td><td>Crossing the Kill Chain: Detection and Response When Attackers Pivot Between Clouds</td><td>Attackers pivot through the seam between clouds. Correlate events across clouds to find the pivot, then contain, rotate secrets, and trace what the identity touched.</td><td>From slide photos and my notes</td></tr><tr><td><a href="https://github.com/jackieore/reinvent-2026/blob/main/sec383-network-security-manager/README.md">SEC383-SC3</a></td><td>Network policy across hundreds of accounts with AWS Network Security Manager</td><td>Always-on network policy across many accounts. Order rules so cheap, broad checks block traffic first and paid managed rules run last.</td><td>From 7 slide photos</td></tr></tbody></table>
 </section>
 <hr>
+<section id="panel" class="session">
+<h2>Security Leadership Panel: AI and the Future of Security Programs</h2>
+<p><strong>Event:</strong> AWS re:Invent 2026
+<strong>Session:</strong> <em>TODO (not in my session surveys)</em>
+<strong>Panelists:</strong> Evan (CISO, Robinhood), Derek (CISO, a SaaS company), Sunil (former CISO), Michael (OpenAI)
+<strong>Moderator:</strong> AWS
+<strong>Format:</strong> Panel, about 35 min (my recording starts shortly after the opening)</p>
+<p><img alt="Me with the AWS banner at re:Invent 2026" src="panel/images/00-aws-banner-me.jpg" /></p>
+<h3>TL;DR</h3>
+<p>AI is speeding up both attack and defense. "Speed cannot save us": organizations have to <strong>learn</strong> faster, not just build defenses as fast as attackers build attacks. The panel focused on attack chains over severity scores, where human judgment still matters, the unsolved problem of <strong>verification</strong>, a more technical and builder-minded CISO role, and new ways for boards to measure security.</p>
+<h3>Slides from the same session (likely)</h3>
+<p>These two slides came between my SEC430 and SEC235 photos, in a different room style from the breakouts, with live captions. I think they're from the talk that came just before the panel, but <strong>I haven't confirmed that.</strong></p>
+<h4>Autonomy needs a foundation</h4>
+<p><strong>Identity</strong> (<em>who is acting?</em>): authentication and authorization for every human and non-human identity, behind every signal, every decision and every action. Then a pipeline:</p>
+<table>
+<thead>
+<tr>
+<th>Telemetry</th>
+<th>→</th>
+<th>Context</th>
+<th>→</th>
+<th>Reasoning</th>
+<th>→</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>What is happening?</em> Ubiquitous, real-time visibility across the digital estate</td>
+<td></td>
+<td><em>What does it mean?</em> Asset inventory, security graphs, relationships, posture and business knowledge</td>
+<td></td>
+<td><em>What do we do?</em> <strong>Agents decide what matters and what to do. That is autonomous security.</strong></td>
+<td></td>
+<td><em>What stops it?</em> Policy enforcement, orchestration, containment and remediation</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Autonomy needs a foundation" src="panel/images/01-autonomy-needs-a-foundation.jpg" /></p>
+<h4>Security at machine speed: AWS Continuum + security services</h4>
+<p><strong>Autonomous security (AWS Continuum):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Run</th>
+<th>Challenge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continuum for <strong>code vulnerabilities</strong> and <strong>software supply chain</strong></td>
+<td>Continuum for <strong>agents</strong> and <strong>threats</strong></td>
+<td>Continuum for <strong>pen testing</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The arrow labeled <strong>"Close the loop"</strong> feeds Challenge findings back into Build.</p>
+<p><strong>The foundation (AWS security services):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Telemetry</th>
+<th>Context</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IAM Workload Identity · IAM Credential Broker · ACM and Private CA</td>
+<td>Amazon GuardDuty · AWS CloudTrail · Amazon CloudWatch</td>
+<td>AWS Security Hub · Amazon Inspector · AWS Agent Registry</td>
+<td>Automated Reasoning for agent policies · AgentCore Gateway · AWS WAF · AWS Network Firewall</td>
+</tr>
+</tbody>
+</table>
+<p>Live caption: <em>"…actually used them to build Continuum. Right? Matt…"</em></p>
+<p><img alt="Security at machine speed" src="panel/images/02-security-at-machine-speed-continuum.jpg" /></p>
+<h3>Fix attack chains or rewrite in Rust?</h3>
+<ul>
+<li><strong>Evan:</strong> severity ratings matter less than <strong>attack chains</strong>. A low-rated internal bug next to two exposed vulnerabilities and a lateral-movement path can be a direct route to sensitive data. <strong>Fix chains before rewriting.</strong></li>
+<li><strong>Derek:</strong> do both. Find your exposure points and blast radius, know your choke points, and move to modern, memory-safe languages where you can. Secure-by-design is much easier on new projects than on old ones.</li>
+<li><strong>Michael:</strong> each new model generation finds older bugs and whole new categories of vulnerabilities. "We've seen the worst models this year." In a year, writing new software may be much cheaper.</li>
+</ul>
+<h3>Where AI decisions end and human judgment begins</h3>
+<ul>
+<li><strong>Sunil:</strong> think of a <strong>2x2 of risk vs. reward</strong>, where risk includes how <em>reversible</em> a mistake is. The interesting question is how AI moves into the high-risk, high-reward work humans own today.</li>
+<li><strong>Derek:</strong> AI can handle the basics, like endpoint alerts. Decisions with business consequences that ripple outward need <strong>judgment</strong>, and where that line falls keeps moving.</li>
+<li><strong>Evan (Robinhood):</strong></li>
+<li>Packaged security standards plus the <strong>history of every approved exception</strong> into a <strong>knowledge graph</strong> for agents.</li>
+<li>Engineers write design proposals with an agent that has Robinhood's security context. It reviews the design <strong>before</strong> any human security reviewer sees it. That pushes security all the way into the document-writing stage.</li>
+<li><strong>Michael (OpenAI):</strong></li>
+<li>Much internal work is people passing output from their agent to someone else's ("meat proxies").</li>
+<li>CVE exploitation used to take about <strong>two years</strong>. Now some CVEs are exploited <strong>before they're even published</strong>.</li>
+<li>Connecting corporate context (Slack, email, code) to agents, <em>safely</em>, is a big advantage.</li>
+</ul>
+<h3>Verification is the unsolved problem</h3>
+<ul>
+<li>How much AI an organization uses depends on how confident it is that it can <strong>check the AI's work</strong>.</li>
+<li>The industry has mostly cracked <em>building</em> with AI, but not <em>verifying</em> what it builds.</li>
+<li>Frontier models are great at finding known kinds of vulnerabilities, but weak on <strong>business-logic and reliability</strong> issues.</li>
+<li>Over the next one or two years, the conversation will move from "fix all the vulnerabilities" to "continuously verify the whole environment."</li>
+<li><strong>Michael:</strong> verification is hard and expensive. Expect progress first at <strong>runtime</strong>, from analyzing logs and fixing issues in real time.</li>
+<li>One option: use your <strong>systems of record</strong> and a knowledge graph to apply risk-based verification without formal methods.</li>
+</ul>
+<h3>How the CISO role is changing</h3>
+<ul>
+<li><strong>Evan:</strong> the CISO has to be one of the <strong>most technical people</strong> in the company. Expect more combined CIO/CISO/CTO roles.</li>
+<li><strong>Derek:</strong></li>
+<li>Think like a builder, learn every part of the business, and have risk-vs-reward conversations in each listener's terms.</li>
+<li>Be the <strong>calmest person in the room</strong> when everything is on fire.</li>
+<li>"<strong>Engineering</strong> trust," with the weight on <em>engineering</em>.</li>
+<li>Give up some control. Not everything can run through the CISO anymore.</li>
+<li><strong>Others:</strong> CISOs have to teach other executives (without acronyms). The role may become as important as the CFO. "<strong>Governing autonomy</strong>" beats "controlling everything."</li>
+<li><strong>Robinhood example:</strong> the security team builds <strong>platforms</strong> other developers can build on. A developer shipped an internal tool that shows which IAM roles you need. Because it ran on the security platform and went through design review, that was welcome, not a problem.</li>
+</ul>
+<h3>Advice for boards</h3>
+<ul>
+<li>Traditional security metrics and KPIs don't work anymore, and <strong>not all risk is equal</strong> across a company.</li>
+<li>Questions boards should ask:</li>
+<li>What share of operational workflows are <strong>fully run by agents</strong>, and how well does each agent perform?</li>
+<li>What specific threats does <em>this</em> business face (not just a risk register), and what business, technical and governance controls cover them?</li>
+<li>Can we adopt new technology <strong>at the speed we want</strong>?</li>
+<li>Focus on <strong>business risk</strong>, not counts of vulnerabilities.</li>
+</ul>
+<h3>Predictions: one year from now</h3>
+<table>
+<thead>
+<tr>
+<th>Panelist</th>
+<th>Prediction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Michael</td>
+<td>Whole classes of vulnerabilities eliminated, and an "AGI moment" where security systems <strong>improve themselves</strong></td>
+</tr>
+<tr>
+<td>Derek</td>
+<td>The industry trusts <strong>self-healing and auto-remediation</strong> much faster than expected</td>
+</tr>
+<tr>
+<td>Evan</td>
+<td><strong>Vendor risk management gets turned upside down.</strong> Many SOC 2 reports are weak, and as suppliers get breached, CISOs question which vendors they need</td>
+</tr>
+</tbody>
+</table>
+<h3>Closing thoughts</h3>
+<ul>
+<li>Security analysts need to become <strong>builders and engineers</strong>, and fast.</li>
+<li>AWS is renaming its "CISO Circle" to the <strong>"Security Circle"</strong> because CIOs and engineering leaders now attend.</li>
+<li><strong>Evan's recommendation for getting started:</strong> every employee picks one part of their daily work and has an agent doing it end to end within <strong>30 days</strong>. Then do it in half the time.</li>
+<li>One word each on the state of security: <em>optimistic</em>, <em>energized</em>, <em>thoughtful</em>, <em>excited</em>.</li>
+</ul>
+<h3>Photos</h3>
+<p>Photos are embedded in the sections above:</p>
+<ol>
+<li><a href="panel/images/01-autonomy-needs-a-foundation.jpg">Autonomy needs a foundation</a></li>
+<li><a href="panel/images/02-security-at-machine-speed-continuum.jpg">Security at machine speed: AWS Continuum</a></li>
+<li><a href="panel/images/03-expo-hall-aws.jpg">The AWS sign and booths on the expo floor</a></li>
+<li><a href="panel/images/04-expo-hall-wide.jpg">Expo floor, wide view</a></li>
+</ol>
+<hr />
+<p><em>From my own recording via automatic transcription. Panelists are identified by first name as heard; confirm names and titles from the session listing.</em></p>
+</section>
+<hr>
 <h1 id="policy-examples-from-reinvent-2026">Policy examples from re:Invent 2026<a class="headerlink" href="#policy-examples-from-reinvent-2026" title="Permanent link">&para;</a></h1>
 <p>IAM, SCP, trust and key policy examples gathered from the sessions in this folder.</p>
 <blockquote class="callout">
