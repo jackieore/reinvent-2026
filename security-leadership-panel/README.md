@@ -1,7 +1,7 @@
 # Security Leadership Panel: AI and the Future of Security Programs
 
 **Event:** AWS re:Invent 2026
-**Session:** _TODO (not in my session surveys)_
+**Session:** Not in my session surveys
 **Panelists:** Evan (CISO, Robinhood), Derek (CISO, a SaaS company), Sunil (former CISO), Michael (OpenAI)
 **Moderator:** AWS
 **Format:** Panel, about 35 min (my recording starts shortly after the opening)

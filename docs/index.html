@@ -30,11 +30,22 @@ blockquote { margin: 1em 0; padding: .5em 1em; color: var(--muted); border-left:
 blockquote.callout { border-left-color: #d29922; background: var(--card); color: var(--fg); border-radius: 0 6px 6px 0; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 .topbar { font-size: .9em; color: var(--muted); margin-bottom: 8px; }
+main img { display:block; max-width: 300px; width: auto; height: auto; border-radius: 6px; margin: 10px 0; }
+.hero { display:flex; align-items:center; gap:20px; margin-bottom: 8px; }
+.hero img { width: 120px; height: 120px; object-fit: cover; margin: 0; flex: none; }
+.hero h1 { border: 0; margin: 0; padding: 0; font-size: 2.2em; }
+.hero p { margin: .2em 0 0; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
-<div class="topbar">re:Invent 2026 notes &middot; <a href="https://github.com/jackieore/reinvent-2026">Source on GitHub</a></div>
+<header class="hero">
+<img src="panel/images/00-aws-banner-me.jpg" alt="Me with the AWS banner at re:Invent 2026">
+<div>
+<h1>re:Invent 2026</h1>
+<p>Session notes and policy examples &middot; <a href="https://github.com/jackieore/reinvent-2026">Source on GitHub</a></p>
+</div>
+</header>
 <section class="talks">
 <h2>Talks I attended</h2>
 <p>Each row links to my full notes on GitHub. The policy examples from these sessions are <a href="#policy-examples-from-reinvent-2026">below</a>.</p>
@@ -45,11 +56,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 <section id="panel" class="session">
 <h2>Security Leadership Panel: AI and the Future of Security Programs</h2>
 <p><strong>Event:</strong> AWS re:Invent 2026
-<strong>Session:</strong> <em>TODO (not in my session surveys)</em>
+<strong>Session:</strong> Not in my session surveys
 <strong>Panelists:</strong> Evan (CISO, Robinhood), Derek (CISO, a SaaS company), Sunil (former CISO), Michael (OpenAI)
 <strong>Moderator:</strong> AWS
 <strong>Format:</strong> Panel, about 35 min (my recording starts shortly after the opening)</p>
-<p><img alt="Me with the AWS banner at re:Invent 2026" src="panel/images/00-aws-banner-me.jpg" /></p>
 <h3>TL;DR</h3>
 <p>AI is speeding up both attack and defense. "Speed cannot save us": organizations have to <strong>learn</strong> faster, not just build defenses as fast as attackers build attacks. The panel focused on attack chains over severity scores, where human judgment still matters, the unsolved problem of <strong>verification</strong>, a more technical and builder-minded CISO role, and new ways for boards to measure security.</p>
 <h3>Slides from the same session (likely)</h3>
